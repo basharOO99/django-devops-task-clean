@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: django-main
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: django-main
+  template:
+    metadata:
+      labels:
+        app: django-main
+    spec:
+      containers:
+        - name: django
+          image: django-dev:main
+          imagePullPolicy: Never
+          env:
+            - name: PORT
+              value: "3000"
+          ports:
+            - containerPort: 3000
