@@ -6,7 +6,7 @@ def home(request):
     return HttpResponse("Welcom to Djano Book Shop")
 
 urlpatterns = [
-    path('', home),                 # ✅ مسار صريح
+    path('', home),                
     path('admin/', admin.site.urls),
     path('', include('books.urls')),
 ]
